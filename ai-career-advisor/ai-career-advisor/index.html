@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Smart Career Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <span>CareerAI</span>
+    </div>
+    <div class="header-tag">Powered by Claude AI</div>
+  </header>
+
+  <!-- Main App -->
+  <main class="app-container">
+
+    <!-- STEP INDICATOR -->
+    <div class="steps-bar" id="stepsBar">
+      <div class="step active" data-step="1">
+        <div class="step-num">1</div>
+        <span>Skills</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2">
+        <div class="step-num">2</div>
+        <span>Interests</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3">
+        <div class="step-num">3</div>
+        <span>Profile</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="4">
+        <div class="step-num">4</div>
+        <span>Results</span>
+      </div>
+    </div>
+
+    <!-- SCREEN 1: Skills Assessment -->
+    <section class="screen active" id="screen1">
+      <div class="screen-header">
+        <h1>Skills <span class="accent">Assessment</span></h1>
+        <p>Select all the technical skills you currently have or are learning</p>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <!-- Programming Languages -->
+        <div class="skill-category">
+          <h3 class="cat-label">💻 Programming</h3>
+          <div class="skill-chips">
+            <div class="chip" data-skill="Python">Python</div>
+            <div class="chip" data-skill="JavaScript">JavaScript</div>
+            <div class="chip" data-skill="Java">Java</div>
+            <div class="chip" data-skill="C++">C++</div>
+            <div class="chip" data-skill="C#">C#</div>
+            <div class="chip" data-skill="TypeScript">TypeScript</div>
+            <div class="chip" data-skill="Go">Go</div>
+            <div class="chip" data-skill="Rust">Rust</div>
+            <div class="chip" data-skill="PHP">PHP</div>
+            <div class="chip" data-skill="Swift">Swift</div>
+            <div class="chip" data-skill="Kotlin">Kotlin</div>
+            <div class="chip" data-skill="R">R</div>
+          </div>
+        </div>
+
+        <!-- Web / Frontend -->
+        <div class="skill-category">
+          <h3 class="cat-label">🌐 Web & Frontend</h3>
+          <div class="skill-chips">
+            <div class="chip" data-skill="HTML/CSS">HTML/CSS</div>
+            <div class="chip" data-skill="React">React</div>
+            <div class="chip" data-skill="Vue.js">Vue.js</div>
+            <div class="chip" data-skill="Angular">Angular</div>
+            <div class="chip" data-skill="Next.js">Next.js</div>
+            <div class="chip" data-skill="Tailwind CSS">Tailwind CSS</div>
+            <div class="chip" data-skill="Node.js">Node.js</div>
+            <div class="chip" data-skill="Express.js">Express.js</div>
+          </div>
+        </div>
+
+        <!-- Data & AI -->
+        <div class="skill-category">
+          <h3 class="cat-label">🤖 Data & AI</h3>
+          <div class="skill-chips">
+            <div class="chip" data-skill="Machine Learning">Machine Learning</div>
+            <div class="chip" data-skill="Deep Learning">Deep Learning</div>
+            <div class="chip" data-skill="Data Analysis">Data Analysis</div>
+            <div class="chip" data-skill="SQL">SQL</div>
+            <div class="chip" data-skill="TensorFlow">TensorFlow</div>
+            <div class="chip" data-skill="PyTorch">PyTorch</div>
+            <div class="chip" data-skill="Pandas/NumPy">Pandas/NumPy</div>
+            <div class="chip" data-skill="Power BI">Power BI</div>
+            <div class="chip" data-skill="Tableau">Tableau</div>
+          </div>
+        </div>
+
+        <!-- DevOps & Cloud -->
+        <div class="skill-category">
+          <h3 class="cat-label">☁️ Cloud & DevOps</h3>
+          <div class="skill-chips">
+            <div class="chip" data-skill="AWS">AWS</div>
+            <div class="chip" data-skill="Azure">Azure</div>
+            <div class="chip" data-skill="Google Cloud">Google Cloud</div>
+            <div class="chip" data-skill="Docker">Docker</div>
+            <div class="chip" data-skill="Kubernetes">Kubernetes</div>
+            <div class="chip" data-skill="Git/GitHub">Git/GitHub</div>
+            <div class="chip" data-skill="Linux">Linux</div>
+            <div class="chip" data-skill="CI/CD">CI/CD</div>
+          </div>
+        </div>
+
+        <!-- Security & Networking -->
+        <div class="skill-category">
+          <h3 class="cat-label">🔐 Security & Networks</h3>
+          <div class="skill-chips">
+            <div class="chip" data-skill="Cybersecurity">Cybersecurity</div>
+            <div class="chip" data-skill="Ethical Hacking">Ethical Hacking</div>
+            <div class="chip" data-skill="Networking (CCNA)">Networking (CCNA)</div>
+            <div class="chip" data-skill="Penetration Testing">Penetration Testing</div>
+            <div class="chip" data-skill="Cryptography">Cryptography</div>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="skill-category">
+          <h3 class="cat-label">📱 Mobile</h3>
+          <div class="skill-chips">
+            <div class="chip" data-skill="Android Dev">Android Dev</div>
+            <div class="chip" data-skill="iOS Dev">iOS Dev</div>
+            <div class="chip" data-skill="Flutter">Flutter</div>
+            <div class="chip" data-skill="React Native">React Native</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected skills count -->
+      <div class="selection-bar">
+        <span id="skillCount">0 skills selected</span>
+        <button class="btn-next" id="nextBtn1" onclick="goToStep(2)" disabled>
+          Next: Interests →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Interest Analysis -->
+    <section class="screen" id="screen2">
+      <div class="screen-header">
+        <h1>Interest <span class="accent">Analysis</span></h1>
+        <p>What excites you most in the tech world? Select your interests</p>
+      </div>
+
+      <div class="interests-grid">
+        <div class="interest-card" data-interest="Building products that millions use">
+          <div class="i-icon">🚀</div>
+          <h4>Product Building</h4>
+          <p>Creating apps & products that solve real problems</p>
+        </div>
+        <div class="interest-card" data-interest="Working with data and finding patterns">
+          <div class="i-icon">📊</div>
+          <h4>Data & Analytics</h4>
+          <p>Turning raw data into meaningful insights</p>
+        </div>
+        <div class="interest-card" data-interest="Designing beautiful user experiences">
+          <div class="i-icon">🎨</div>
+          <h4>UI/UX Design</h4>
+          <p>Creating delightful user experiences</p>
+        </div>
+        <div class="interest-card" data-interest="AI and machine learning research">
+          <div class="i-icon">🤖</div>
+          <h4>AI & Research</h4>
+          <p>Pushing boundaries of artificial intelligence</p>
+        </div>
+        <div class="interest-card" data-interest="Protecting systems and finding vulnerabilities">
+          <div class="i-icon">🔐</div>
+          <h4>Cybersecurity</h4>
+          <p>Defending systems and ethical hacking</p>
+        </div>
+        <div class="interest-card" data-interest="Managing infrastructure and scaling systems">
+          <div class="i-icon">⚙️</div>
+          <h4>DevOps & Cloud</h4>
+          <p>Building scalable infrastructure</p>
+        </div>
+        <div class="interest-card" data-interest="Building mobile applications">
+          <div class="i-icon">📱</div>
+          <h4>Mobile Apps</h4>
+          <p>iOS and Android development</p>
+        </div>
+        <div class="interest-card" data-interest="Blockchain and decentralized technologies">
+          <div class="i-icon">⛓️</div>
+          <h4>Blockchain/Web3</h4>
+          <p>Decentralized apps and smart contracts</p>
+        </div>
+        <div class="interest-card" data-interest="Gaming and game development">
+          <div class="i-icon">🎮</div>
+          <h4>Game Development</h4>
+          <p>Building immersive gaming experiences</p>
+        </div>
+        <div class="interest-card" data-interest="IoT and embedded systems hardware">
+          <div class="i-icon">🔌</div>
+          <h4>IoT & Hardware</h4>
+          <p>Connecting physical world with software</p>
+        </div>
+        <div class="interest-card" data-interest="Freelancing and building my own business">
+          <div class="i-icon">💼</div>
+          <h4>Freelancing/Startup</h4>
+          <p>Be your own boss, build a business</p>
+        </div>
+        <div class="interest-card" data-interest="Teaching and sharing knowledge with others">
+          <div class="i-icon">📚</div>
+          <h4>Teaching & Content</h4>
+          <p>Educating others through content creation</p>
+        </div>
+      </div>
+
+      <div class="selection-bar">
+        <button class="btn-back" onclick="goToStep(1)">← Back</button>
+        <span id="interestCount">0 interests selected</span>
+        <button class="btn-next" id="nextBtn2" onclick="goToStep(3)" disabled>
+          Next: Profile →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Profile Setup -->
+    <section class="screen" id="screen3">
+      <div class="screen-header">
+        <h1>Your <span class="accent">Profile</span></h1>
+        <p>Tell us a bit more to get personalized recommendations</p>
+      </div>
+
+      <div class="profile-form">
+
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="userName" placeholder="e.g. Ahmed Khan" />
+        </div>
+
+        <div class="form-group">
+          <label>Current Year of Study</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="year" value="1st Year"> 1st Year</label>
+            <label class="radio-option"><input type="radio" name="year" value="2nd Year"> 2nd Year</label>
+            <label class="radio-option"><input type="radio" name="year" value="3rd Year"> 3rd Year</label>
+            <label class="radio-option"><input type="radio" name="year" value="4th Year"> 4th Year</label>
+            <label class="radio-option"><input type="radio" name="year" value="Fresh Graduate"> Fresh Graduate</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Your CGPA / Academic Performance</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="cgpa" value="3.5 - 4.0 (Excellent)"> 3.5–4.0 (Excellent)</label>
+            <label class="radio-option"><input type="radio" name="cgpa" value="3.0 - 3.5 (Good)"> 3.0–3.5 (Good)</label>
+            <label class="radio-option"><input type="radio" name="cgpa" value="2.5 - 3.0 (Average)"> 2.5–3.0 (Average)</label>
+            <label class="radio-option"><input type="radio" name="cgpa" value="Below 2.5"> Below 2.5</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Work Preference</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="workpref" value="Remote work"> Remote</label>
+            <label class="radio-option"><input type="radio" name="workpref" value="On-site office"> On-site</label>
+            <label class="radio-option"><input type="radio" name="workpref" value="Hybrid"> Hybrid</label>
+            <label class="radio-option"><input type="radio" name="workpref" value="Freelancing"> Freelancing</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Target Location</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="location" value="Pakistan (local)"> Pakistan</label>
+            <label class="radio-option"><input type="radio" name="location" value="Gulf/Middle East"> Gulf/Middle East</label>
+            <label class="radio-option"><input type="radio" name="location" value="Europe"> Europe</label>
+            <label class="radio-option"><input type="radio" name="location" value="USA/Canada"> USA/Canada</label>
+            <label class="radio-option"><input type="radio" name="location" value="Remote (global)"> Remote (Global)</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Add any extra info (optional)</label>
+          <textarea id="extraInfo" placeholder="e.g. I have done 2 freelance projects on Fiverr, I know basic React..."></textarea>
+        </div>
+      </div>
+
+      <div class="selection-bar">
+        <button class="btn-back" onclick="goToStep(2)">← Back</button>
+        <button class="btn-next" id="nextBtn3" onclick="analyzeCareer()">
+          🔍 Analyze My Career →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: AI Results -->
+    <section class="screen" id="screen4">
+      <!-- Loading State -->
+      <div class="loading-state" id="loadingState">
+        <div class="loader-ring"></div>
+        <h2>AI is analyzing your profile...</h2>
+        <div class="loading-steps">
+          <div class="load-step" id="ls1">✓ Processing your skills</div>
+          <div class="load-step" id="ls2">✓ Analyzing interests</div>
+          <div class="load-step" id="ls3">✓ Matching career paths</div>
+          <div class="load-step" id="ls4">✓ Building skill roadmap</div>
+        </div>
+      </div>
+
+      <!-- Results State -->
+      <div class="results-state" id="resultsState" style="display:none;">
+        <div class="results-header">
+          <h1>Your Career <span class="accent">Report</span></h1>
+          <p id="resultsSubtitle">AI-powered analysis complete</p>
+        </div>
+        <div class="ai-response-box" id="aiResponseBox"></div>
+        <div class="results-actions">
+          <button class="btn-back" onclick="goToStep(1)">🔄 Start Over</button>
+          <button class="btn-next" onclick="printReport()">🖨️ Save Report</button>
+        </div>
+      </div>
+
+      <!-- Error State -->
+      <div class="error-state" id="errorState" style="display:none;">
+        <div class="error-icon">⚠️</div>
+        <h2>AI Key Not Configured</h2>
+        <p>The app can run in demo mode without an API key. To enable real Gemini AI results, configure your key in <code>js/app.js</code>.</p>
+        <p class="error-hint">Open <code>js/app.js</code> → set <code>USE_API = true</code> and add a valid <code>API_KEY</code>.</p>
+        <button class="btn-next" onclick="goToStep(3)">← Go Back</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
